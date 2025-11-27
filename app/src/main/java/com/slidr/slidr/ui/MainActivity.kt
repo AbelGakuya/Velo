@@ -30,28 +30,43 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Set toolbar
+        // Set toolbar as ActionBar
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-// Change the title programmatically
-        binding.toolbarTitle.text = "Velo"
+        // Make the Up button (back arrow) white
+        supportActionBar?.setHomeAsUpIndicator(
+            ContextCompat.getDrawable(this, R.drawable.ic_arrow_back_white)
+        )
 
-
-        // Correct NavHostFragment initialization
+        // Initialize NavController
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.navHostFragment) as NavHostFragment
         val navController = navHostFragment.navController
 
+        // Show Up button only on SettingsFragment
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            supportActionBar?.setDisplayHomeAsUpEnabled(destination.id == R.id.settingsFragment)
+        }
+
+        // Handle Up button press
+        binding.toolbar.setNavigationOnClickListener {
+            navController.navigateUp()
+        }
+
+        // Set default toolbar title
+        binding.toolbarTitle.text = "Velo"
+
         // Navigate via intent if needed
         navigateToTrackingFragmentIfNeeded(intent)
 
-        // Navigation bar styling
+        // Navigation bar styling for Android O+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             window.navigationBarColor = ContextCompat.getColor(this, R.color.surfaceColor)
             window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         }
     }
+
 
 
 

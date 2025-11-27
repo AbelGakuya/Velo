@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import com.slidr.stridr.R
@@ -82,8 +83,10 @@ class SetupFragment : Fragment() {
             .apply()
 
         val toolbarText = "Let's go, $name!"
-        val toolbar = requireActivity().findViewById<MaterialToolbar>(R.id.toolbar)
-        toolbar.title = toolbarText
+
+// Find the TextView inside the toolbar
+        val toolbarTitle = requireActivity().findViewById<TextView>(R.id.toolbar_title)
+        toolbarTitle.text = toolbarText
 
         return true
     }
